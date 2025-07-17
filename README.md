@@ -1,4 +1,7 @@
-# Localization
+<div align="center">
+  <h1 style="font-size: 36px;">Localization</h1>
+</div>
+
 ## 📚 Contents
 - [Description](#description)
 - [Architecture](#architecture)
@@ -12,7 +15,7 @@
 ## 🧠 Description
 
 
-The Ego Vehicle State Estimation and Localization node subscribes to `/pose_modelcars`, which provides motion capture data for the model cars. It extracts the pose of the ego vehicle and converts it into an odometry message. The processed data is then published to the `/odom` topic for use in navigation and visualization.
+The Localization node acts as a central processing unit in the system. It takes motion capture data from the input topic `/pose_modelcars`, which includes the position and orientation (pose) of multiple model vehicles. From this data, the node identifies the ego vehicle — the specific car it is tracking and extracts its pose. This pose information is then packaged into a standard odometry message, which includes details about the vehicle's estimated position and orientation in space. Finally, this odometry data is published to the output topic `/odom`. This output can be used by other components in the system for navigation, path planning, visualization in tools like RViz2, or further localization tasks. In short, the node listens to raw pose data, processes it to identify the ego car's position, and publishes it in a format that robots can use for decision-making and control.
 
 
 
@@ -24,7 +27,7 @@ graph LR
         EVSEAL["/pose_modelcars"]:::grayEllipse
     end
 
-    EM["Ego Vehicle State Estimation and Localization"]:::cyanEllipse
+    EM["Localization"]:::cyanEllipse
 
     EVSEAL --> EM
     EM --> DC
@@ -52,10 +55,10 @@ graph LR
 ## 🔌 Interfaces 
 
 ### Topics:
-| Name                         | Type                 | Description                                                              |
-|------------------------------|----------------------|--------------------------------------------------------------------------|
-| `/pose_modelcars`        | `mocap_msgs/RigidBodies.msg`      | Receives positions and orientations of model cars from a motion capture system.               |
-| `/odom`         | `nav_msgs/Odometry.msg`      |  Publishes the estimated position, orientation, and velocity of the vehicle.                  |
+| Name                         | IO           | Type                 | Description                                                              |
+|------------------------------|----------------------|----------------------|--------------------------------------------------------------------------|
+| `/pose_modelcars`        | Input   | `mocap_msgs/RigidBodies.msg`      | Receives positions and orientations of model cars from a motion capture system.               |
+| `/odom`         | Output     | `nav_msgs/Odometry.msg`      |  Publishes the estimated position, orientation, and velocity of the vehicle.              |
 
 
 ## Custom Messages
@@ -80,13 +83,13 @@ As a localization module, I want to subscribe to pose data (position and orienta
 
 ## 🛠️ Installation
 ```bash
-git clone xx.git
+git clone https://git.hs-coburg.de/pax_auto/localization.git
 ```
 
 ## ▶️ Usage
 Run the node:
 ```bash
-ros2 run xx xx
+ros2 run localization localization_node
 ```
 
 ## 🧑‍💻 Contributor
