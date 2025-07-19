@@ -65,25 +65,39 @@ graph LR
 There are no custom messages used for this component.
 
 ### Interface test process:
-Write steps to test the interface
+Process for testing the above interfaces an be found [here](https://git.hs-coburg.de/pax_auto/localization/src/branch/main/interface_test.md).
 
 ## 🎯 User Stories & Acceptance Criteria
-### Heading
-**User Story 1.x**  
-As a localization module, I want to subscribe to pose data (position and orientation) from the domain bridge's `/pose_modelcars`, so that I can compute the ego vehicle’s linear and angular velocity and publish the full state to `/odom` for accurate motion tracking and informed navigation by the path planner.
- 
-**Acceptance Criteria**  
-- **1.x.1** The node shall subscribe to the `/pose_modelcars` (via the domain bridge) to receive motion capture data of the car.
-- **1.x.2**  The node shall correctly extract the ego vehicle’s position and orientation from the incoming `mocap_msgs::msg::RigidBodies` messages.  
-- **1.x.3** The node shall calculate the ego vehicle’s linear and angular velocity using sequential pose updates.
-- **1.x.4** The node shall publish the complete state—position, orientation, linear velocity, and angular velocity on `/odom` topic using the `nav_msgs::msg::Odometry` message type.
-- **1.x.5** The published `/odom` messages shall be compatible with the path planner and `rqt`.
+[US3.1](https://miro.com/app/board/uXjVI9mh4O0=/?moveToWidget=3458764634850061369&cot=14) : GIT repository for localization 
+
+[US3.2](https://miro.com/app/board/uXjVI9mh4O0=/?moveToWidget=3458764634850413043&cot=14) : ROS2 package of localization
 
 
 
 ## 🛠️ Installation
+1. Create workspace, src and go to src
+```bash
+mkdir loc_ws
+cd loc_ws
+mkdir src
+cd src
+```
+2. Clone component repository
 ```bash
 git clone https://git.hs-coburg.de/pax_auto/localization.git
+```
+3. Clone additional repositories (mocap4r2_msgs)
+```bash
+git clone https://github.com/MOCAP4ROS2-Project/mocap4r2_msgs.git
+```
+4. Return to workspace and build the package/packages
+```bash
+cd ..
+colcon build
+```
+5. Source the setup files
+```bash
+source install/setup.bash
 ```
 
 ## ▶️ Usage
