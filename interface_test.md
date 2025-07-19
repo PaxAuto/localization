@@ -27,7 +27,7 @@
     markers: []
   }]
 }"	
-    ```
+ ```
 3. Open RQT in new terminal
     ```bash
     source install/setup.bash
