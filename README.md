@@ -5,11 +5,12 @@
 ## 📚 Contents
 - [Description](#description)
 - [Architecture](#architecture)
-- [Node Details](#node-details)
+- [Interfaces](#interfaces)
 - [Custom Messages](#custom-messages)
-- [User Stories & Acceptance Criteria](#user-stories--acceptance-criteria)
+- [User Stories](#user-stories)
 - [Installation](#installation)
 - [Usage](#usage)
+- [Contributor](#contributor)
 - [License](#license)
 
 ## 🧠 Description
@@ -27,7 +28,7 @@ graph LR
         EVSEAL["/pose_modelcars"]:::grayEllipse
     end
 
-    EM["Localization"]:::cyanEllipse
+    EM["localization_node"]:::cyanEllipse
 
     EVSEAL --> EM
     EM --> DC
@@ -57,8 +58,8 @@ graph LR
 ### Topics:
 | Name                         | IO           | Type                 | Description                                                              |
 |------------------------------|----------------------|----------------------|--------------------------------------------------------------------------|
-| `/pose_modelcars`        | Input   | `mocap_msgs/RigidBodies.msg`      | Receives positions and orientations of model cars from a motion capture system.               |
-| `/odom`         | Output     | `nav_msgs/Odometry.msg`      |  Publishes the estimated position, orientation, and velocity of the vehicle.              |
+| `/pose_modelcars`        | Input   | [ `mocap_msgs/msg/RigidBodies.msg` ](https://github.com/MOCAP4ROS2-Project/mocap4r2_msgs.git)     | Receives positions and orientations of model cars from a motion capture system.               |
+| `/odom`         | Output     | `nav_msgs/msg/Odometry.msg`      |  Publishes the estimated position, orientation, and velocity of the vehicle.              |
 
 
 ## Custom Messages
@@ -67,10 +68,10 @@ There are no custom messages used for this component.
 ### Interface test process:
 Process for testing the above interfaces an be found [here](https://git.hs-coburg.de/pax_auto/localization/src/branch/main/interface_test.md).
 
-## 🎯 User Stories & Acceptance Criteria
+## 🎯 User Stories
 [US3.1](https://miro.com/app/board/uXjVI9mh4O0=/?moveToWidget=3458764634850061369&cot=14) : GIT repository for localization 
 
-[US3.2](https://miro.com/app/board/uXjVI9mh4O0=/?moveToWidget=3458764634850413043&cot=14) : ROS2 package of localization
+[US3.2](https://miro.com/app/board/uXjVI9mh4O0=/?moveToWidget=3458764634850413043&cot=14) : Interfaces implementation in ROS2 package
 
 
 
@@ -86,7 +87,7 @@ cd src
 ```bash
 git clone https://git.hs-coburg.de/pax_auto/localization.git
 ```
-3. Clone additional repositories (mocap4r2_msgs)
+3. Clone mocap4r2_msgs repository
 ```bash
 git clone https://github.com/MOCAP4ROS2-Project/mocap4r2_msgs.git
 ```
