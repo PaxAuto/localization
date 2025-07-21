@@ -16,7 +16,7 @@
 ## 🧠 Description
 
 
-The Localization node acts as a central processing unit in the system. It takes motion capture data from the input topic `/pose_modelcars`, which includes the position and orientation (pose) of multiple model vehicles. From this data, the node identifies the ego vehicle — the specific car it is tracking and extracts its pose. This pose information is then packaged into a standard odometry message, which includes details about the vehicle's estimated position and orientation in space. Finally, this odometry data is published to the output topic `/odom`. This output can be used by other components in the system for navigation, path planning, visualization in tools like RViz2, or further localization tasks. In short, the node listens to raw pose data, processes it to identify the ego car's position, and publishes it in a format that robots can use for decision-making and control.
+The Localization node acts as a central processing unit in the system. It takes motion capture data from the input topic `/pose_modelcars`, which includes the position and orientation (pose) of multiple model vehicles. From this data, the node identifies the ego vehicle, the specific car it is tracking and extracts its pose. This pose information is then packaged into a standard odometry message, which includes details about the vehicle's estimated position and orientation in space. Finally, this odometry data is published to the output topic `/odom`. This output can be used by other components in the system for navigation, path planning, visualization in tools like RViz2, or further localization tasks. In short, the node listens to raw pose data, processes it to identify the ego car's position, and publishes it in a format that robots can use for decision-making and control.
 
 
 
@@ -58,7 +58,7 @@ graph LR
 ### Topics:
 | Name                         | IO           | Type                 | Description                                                              |
 |------------------------------|----------------------|----------------------|--------------------------------------------------------------------------|
-| `/pose_modelcars`        | Input   | [ `mocap_msgs/msg/RigidBodies.msg` ](https://github.com/MOCAP4ROS2-Project/mocap4r2_msgs.git)     | Receives positions and orientations of model cars from a motion capture system.               |
+| `/pose_modelcars`        | Input   | [ `mocap4r2_msgs/msg/RigidBodies.msg` ](https://github.com/MOCAP4ROS2-Project/mocap4r2_msgs.git)     | Receives positions and orientations of model cars from a motion capture system.               |
 | `/odom`         | Output     | `nav_msgs/msg/Odometry.msg`      |  Publishes the estimated position, orientation, and velocity of the vehicle.              |
 
 
@@ -66,7 +66,7 @@ graph LR
 There are no custom messages used for this component.
 
 ### Interface test process:
-Process for testing the above interfaces an be found [here](https://git.hs-coburg.de/pax_auto/localization/src/branch/main/interface_test.md).
+Process for testing the above interfaces can be found [here](https://git.hs-coburg.de/pax_auto/localization/src/branch/main/interface_test.md).
 
 ## 🎯 User Stories
 [US3.1](https://miro.com/app/board/uXjVI9mh4O0=/?moveToWidget=3458764634850061369&cot=14) : GIT repository for localization 
