@@ -73,7 +73,13 @@ Process for testing the above interfaces can be found [here](https://git.hs-cobu
 
 [US3.2](https://miro.com/app/board/uXjVI9mh4O0=/?moveToWidget=3458764634850413043&cot=14) : Interfaces implementation in ROS2 package
 
+[US9.13](https://miro.com/app/board/uXjVI9mh4O0=/?moveToWidget=3458764647081506093&cot=14) : Design of Kalman Filter
 
+[US9.14](https://miro.com/app/board/uXjVI9mh4O0=/?moveToWidget=3458764647081663146&cot=14) : Parameters of Kalman Filter
+
+[US3.15](https://miro.com/app/board/uXjVI9mh4O0=/?moveToWidget=3458764647081807539&cot=14) : Implementation of Kalman Filter
+
+[US3.16](https://miro.com/app/board/uXjVI9mh4O0=/?moveToWidget=3458764647081881146&cot=14) : Evaluation of Kalman Filter
 
 ## 🛠️ Installation
 1. Create workspace, src and go to src
