@@ -16,7 +16,9 @@
 ## 🧠 Description
 
 
-The Localization node acts as a central processing unit in the system. It takes motion capture data from the input topic `/pose_modelcars`, which includes the position and orientation (pose) of multiple model vehicles. From this data, the node identifies the ego vehicle, the specific car it is tracking and extracts its pose. This pose information is then packaged into a standard odometry message, which includes details about the vehicle's estimated position and orientation in space. Finally, this odometry data is published to the output topic `/odom`. This output can be used by other components in the system for navigation, path planning, visualization in tools like RViz2, or further localization tasks. In short, the node listens to raw pose data, processes it to identify the ego car's position, and publishes it in a format that robots can use for decision-making and control.
+The Localization node acts as a central processing unit in the system. It takes motion capture data from the input topic `/pose_modelcars`, which includes the position and orientation (pose) of multiple model vehicles. From this data, the node identifies the ego vehicle, the specific car it is tracking and extracts its pose. This pose information is then packaged into a standard odometry message, which includes details about the vehicle's estimated position and orientation in space. It uses a Linear Kalman Filter to estimate the vehicle’s velocity, acceleration, and yaw rate, providing smooth and accurate state estimates. Finally, this odometry data is published to the output topic `/odom`. This output can be used by other components in the system for navigation, path planning, visualization in tools like RViz2 and plotjuggler, or further localization tasks. In short, the node listens to raw pose data, processes it to identify the ego car's position, and publishes it in a format that robots can use for decision-making and control.
+
+Linear Kalman Filter design can be found [here.](https://drive.google.com/file/d/1Y3_-BKzaOa0mC_tYjSIwBvfwXRuVqjRa/view?usp=drivesdk)
 
 
 
