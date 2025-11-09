@@ -42,3 +42,40 @@
 5. Output in rqt should look like this:
    
     ![rqt](assets/rqt.png)
+
+6. Open plotjuggler in new terminal
+    ```bash
+    source install/setup.bash
+    plotjuggler
+    ```
+
+7. Output in plotjuggler should look like this:
+
+   - Ideal State
+     
+    i. Position x,y and orientation
+
+    ![Pose_ideal state](assets/Pose_ideal%20state.png)
+    
+    ii. Acceleration and twist
+
+    ![twist_ideal state](assets/twist_ideal%20state.png)
+
+    iii. Yaw rate
+
+    ![yaw_rate_ideal state](assets/yaw_rate_ideal%20state.png)
+
+    - Moving State
+     
+    i. Position x,y and orientation
+
+    ![pose_moving state](assets/pose_moving%20state.png)
+    
+    ii. Acceleration and twist
+
+    ![twist_moving state](assets/twist_moving%20state.png)
+
+    iii. Yaw rate
+
+    ![yaw_rate_moving state](assets/yaw_rate_moving%20state.png)
+
