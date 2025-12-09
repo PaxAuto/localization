@@ -28,11 +28,13 @@ Linear Kalman Filter design can be found [here.](https://drive.google.com/file/d
 graph LR
     subgraph Input topic
         EVSEAL["/pose_modelcars"]:::grayEllipse
+        MS["/ackermann_drive_feedback"]:::grayEllipse
     end
 
     EM["localization_node"]:::cyanEllipse
 
     EVSEAL --> EM
+    MS --> EM
     EM --> DC
 
     subgraph Output topic
