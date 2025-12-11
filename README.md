@@ -16,7 +16,7 @@
 ## 🧠 Description
 
 
-The Localization node acts as a central processing unit in the system. It takes motion capture data from the input topic `/pose_modelcars`, which includes the position and orientation (pose) of multiple model vehicles. From this data, the node identifies the ego vehicle, the specific car it is tracking and extracts its pose. This pose information is then packaged into a standard odometry message, which includes details about the vehicle's estimated position and orientation in space. It uses a Linear Kalman Filter to estimate the vehicle’s velocity, acceleration, and yaw rate, providing smooth and accurate state estimates. Finally, this odometry data is published to the output topic `/odom`. This output can be used by other components in the system for navigation, path planning, visualization in tools like RViz2 and plotjuggler, or further localization tasks. In short, the node listens to raw pose data, processes it to identify the ego car's position, and publishes it in a format that robots can use for decision-making and control.
+The Localization node acts as a central processing unit in the system. It takes motion capture data from the input topic `/pose_modelcars`, which includes the position and orientation (pose) of multiple model vehicles. From this data, the node identifies the ego vehicle, the specific car it is tracking and extracts its pose. This pose information is then packaged into a standard odometry message, which includes details about the vehicle's estimated position and orientation. It uses a Linear Kalman Filter to estimate the vehicle’s velocity, acceleration, and yaw rate, providing smooth and accurate state estimates. It also subscribes to `/ackermann_drive_feedback` to obtain wheel-encoder speed. When OptiTrack is temporarily unavailable, the wheel speed is used to maintain a continuous pose estimate.Finally, this odometry data is published to the output topic `/odom`. This output can be used by other components in the system for navigation, path planning, visualization in tools like RViz2 and plotjuggler, or further localization tasks. In short, the node listens to raw pose data, processes it to identify the ego vehicle's position, and publishes it in a format that robots can use for decision-making and control.
 
 Linear Kalman Filter design can be found [here.](https://drive.google.com/file/d/1Pu3T4cpSvUEvG32smo1MplPjga-eiZsg/view?usp=drivesdk)
 
@@ -63,6 +63,7 @@ graph LR
 | Name                         | IO           | Type                 | Description                                                              |
 |------------------------------|----------------------|----------------------|--------------------------------------------------------------------------|
 | `/pose_modelcars`        | Input   | [ `mocap4r2_msgs/msg/RigidBodies.msg` ](https://github.com/MOCAP4ROS2-Project/mocap4r2_msgs.git)     | Receives positions and orientations of model cars from a motion capture system.               |
+| `/ackermann_drive_feedback`         | Input     | `ackermann_msgs/msg/AckermannDrive.msg`      |  Receives current speed of the vehicle.             |
 | `/odom`         | Output     | `nav_msgs/msg/Odometry.msg`      |  Publishes the estimated position, orientation, and velocity of the vehicle.              |
 
 
