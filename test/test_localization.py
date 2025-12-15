@@ -11,15 +11,9 @@ from geometry_msgs.msg import Quaternion
 from builtin_interfaces.msg import Time as RosTime
 
 
-# ---------------- LOAD MODULE BY FILE PATH (NO ROS2 SOURCING REQUIRED) ----------------
+
 def _import_localization_module():
-    """
-    Import the node module directly from the src tree so tests run even if
-    install/setup.bash was not sourced and the package isn't on PYTHONPATH.
-    """
-    # This test file is: <pkg>/test/test_localization.py
-    # Your node python file is typically: <pkg>/localization/<something>.py
-    # We'll try a few common locations.
+  
 
     pkg_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
     candidates = [
@@ -36,7 +30,7 @@ def _import_localization_module():
 
     if node_path is None:
         raise FileNotFoundError(
-            "Could not find your node python file. Tried:\n" + "\n".join(candidates)
+           
         )
 
     spec = importlib.util.spec_from_file_location("localization_node_under_test", node_path)
@@ -50,17 +44,12 @@ NODE_MOD, NODE_FILEPATH = _import_localization_module()
 
 
 def _load_localization_class(mod):
-    """
-    Your code shows class name 'Localization'. Some installs may still use 'LocalizationKF'.
-    Support both.
-    """
+
     for cls_name in ("Localization", "LocalizationKF", "LocalizationNode"):
         cls = getattr(mod, cls_name, None)
         if cls is not None:
             return cls
     raise ImportError(
-        "No Localization class found in your node module. "
-        "Expected one of: Localization, LocalizationKF, LocalizationNode."
     )
 
 
@@ -108,7 +97,7 @@ def make_mocap_msg(x, y, yaw, rb_id="4", stamp_sec=1.0):
 
 
 # ==========================================================
-# UT-LOC-3.27-01 (AC 3.27.1)
+# AC 3.27.1: Subscribe to ackermann_drive_feedback 
 # ==========================================================
 def test_ut_loc_327_01_cb_speed_updates_last_speed(node):
     msg = AckermannDrive()
@@ -118,7 +107,7 @@ def test_ut_loc_327_01_cb_speed_updates_last_speed(node):
 
 
 # ==========================================================
-# UT-LOC-3.27-02 (AC 3.27.2)
+# AC 3.27.2: use wheel encoder speed
 # ==========================================================
 def test_ut_loc_327_02_speed_to_velocity_conversion(node):
     msg_init = make_mocap_msg(0.0, 0.0, 0.0, stamp_sec=1.00)
@@ -135,7 +124,7 @@ def test_ut_loc_327_02_speed_to_velocity_conversion(node):
 
 
 # ==========================================================
-# UT-LOC-3.27-03 (AC 3.27.3)
+# AC 3.27.3: switch to dead reckoning when optitrack is unavailable
 # ==========================================================
 def test_ut_loc_327_03_dead_reckoning_updates_pose(node):
     msg_init = make_mocap_msg(1.0, 1.0, 0.0, stamp_sec=2.00)
@@ -151,7 +140,7 @@ def test_ut_loc_327_03_dead_reckoning_updates_pose(node):
 
 
 # ==========================================================
-# UT-LOC-3.27-04 (AC 3.27.4)
+# AC 3.27.4: estimation shall not jump >0.20m
 # ==========================================================
 def test_ut_loc_327_04_switching_no_large_position_jump(node):
     msg_init = make_mocap_msg(0.0, 0.0, 0.0, stamp_sec=3.00)
@@ -171,7 +160,7 @@ def test_ut_loc_327_04_switching_no_large_position_jump(node):
 
 
 # ==========================================================
-# UT-LOC-3.27-05 (AC 3.27.5)
+# AC 3.27.5: publish continous pose even when optitrack is unavailable
 # ==========================================================
 def test_ut_loc_327_05_continuous_pose_without_mocap(node):
     msg_init = make_mocap_msg(2.0, 2.0, 0.0, stamp_sec=4.00)
@@ -187,7 +176,7 @@ def test_ut_loc_327_05_continuous_pose_without_mocap(node):
 
 
 # ==========================================================
-# UT-LOC-3.27-06 (AC 3.27.2)
+# AC 3.27.2: estimate pose when speed is low and optitrack is unavailable
 # ==========================================================
 def test_ut_loc_327_06_no_dead_reckoning_when_speed_low(node):
     msg_init = make_mocap_msg(5.0, 5.0, 0.0, stamp_sec=5.00)
@@ -202,4 +191,3 @@ def test_ut_loc_327_06_no_dead_reckoning_when_speed_low(node):
 
     assert float(node.last_px) == px_before
     assert float(node.last_py) == py_before
-
