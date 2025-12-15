@@ -41,7 +41,7 @@
  
 5. Output in rqt should look like this:
    
-    ![rqt](assets/rqt.png)
+    ![rqt_M5](assets/rqt_M5.png)
 
 6. Open plotjuggler in new terminal
     ```bash
