@@ -28,13 +28,13 @@ Linear Kalman Filter design can be found [here.](https://drive.google.com/file/d
 graph LR
     subgraph Input topic
         EVSEAL["/pose_modelcars"]:::grayEllipse
-        MS["/ackermann_drive_feedback"]:::grayEllipse
+        MW["/ackermann_drive_feedback"]:::grayEllipse
     end
 
     EM["localization_node"]:::cyanEllipse
 
     EVSEAL --> EM
-    MS --> EM
+    MW --> EM
     EM --> DC
 
     subgraph Output topic
@@ -45,7 +45,7 @@ graph LR
     classDef soft_rectangle stroke:#FFFFFF,rx:20,ry:20;
     classDef component font-weight:bold,stroke-width:2px;
 
-    %% Cyan for path planner
+    %% Cyan for localization
     classDef cyanEllipse fill:#00CED1, color:#000000;
 
     %% Gray for others
@@ -53,6 +53,7 @@ graph LR
 
     %% Apply ellipse shape to each node
     class EVSEAL soft_rectangle;
+    class MW soft_rectangle;
     class DC soft_rectangle;
     class EM component;
   
@@ -85,6 +86,10 @@ Process for testing the above interfaces can be found [here](https://git.hs-cobu
 [US3.15](https://miro.com/app/board/uXjVI9mh4O0=/?moveToWidget=3458764647081807539&cot=14) : Implementation of Kalman Filter
 
 [US3.16](https://miro.com/app/board/uXjVI9mh4O0=/?moveToWidget=3458764647081881146&cot=14) : Evaluation of Kalman Filter
+
+[US3.27](https://miro.com/app/board/uXjVI9mh4O0=/?moveToWidget=3458764649936634782&cot=14) : Hybrid Localization Using Wheel Odometry and OptiTrack
+
+
 
 ## 🛠️ Installation
 1. Create workspace, src and go to src
