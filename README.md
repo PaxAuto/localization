@@ -123,6 +123,21 @@ Run the node:
 ros2 run localization localization_node
 ```
 
+## 🧪 Testing
+Component testing (test script and results are stored in test folder)
+1. Unit test with coverage,report and html
+```bash
+python3 -m coverage run --branch --source=localization.localization_node -m pytest -v src/localization/test/test_localization.py && python3 -m coverage report -m | tee src/localization/test/coverage_report.txt && python3 -m coverage html --directory=src/localization/test/htmlcov
+```
+2. Pylint with report
+```bash
+pylint src/localization/localization/localization_node.py --disable=all --reports=y --score=y --output-format=text | tee src/localization/test/pylint_report.txt
+```
+3. Lizard with report
+```bash
+lizard src/localization/localization/localization_node.py | tee src/localization/test/lizard_report.txt
+```
+
 ## 🧑‍💻 Contributor
 [Yashashwi R Gowda](https://git.hs-coburg.de/Yashashwi)
 
