@@ -127,7 +127,7 @@ ros2 run localization localization_node
 Component testing (test script and results are stored in test folder)
 1. Unit test with coverage,report and html
 ```bash
-python3 -m coverage run --branch --source=localization.localization_node -m pytest -v src/localization/test/test_localization.py && python3 -m coverage report -m | tee src/localization/test/coverage_report.txt && python3 -m coverage html --directory=src/localization/test/htmlcov
+python3 -m coverage run --branch --source=localization_node_under_test -m pytest -v src/localization/test/test_localization.py && python3 -m coverage report -m | tee src/localization/test/coverage_report.txt && python3 -m coverage html --directory=src/localization/test/htmlcov
 ```
 2. Pylint with report
 ```bash
