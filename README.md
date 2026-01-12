@@ -18,10 +18,15 @@
 
 The Localization node acts as a central processing unit in the system. It takes motion capture data from the input topic `/pose_modelcars`, which includes the position and orientation (pose) of multiple model vehicles. From this data, the node identifies the ego vehicle, the specific car it is tracking and extracts its pose. This pose information is then packaged into a standard odometry message, which includes details about the vehicle's estimated position and orientation. It uses a Linear Kalman Filter to estimate the vehicle’s velocity, acceleration, and yaw rate, providing smooth and accurate state estimates. It also subscribes to `/ackermann_drive_feedback` to obtain wheel-encoder speed. When OptiTrack is temporarily unavailable, the wheel speed is used to maintain a continuous pose estimate.Finally, this odometry data is published to the output topic `/odom`. This output can be used by other components in the system for navigation, path planning, visualization in tools like RViz2 and plotjuggler, or further localization tasks. In short, the node listens to raw pose data, processes it to identify the ego vehicle's position, and publishes it in a format that robots can use for decision-making and control.
 
+### Functionalities:
+
+**Dead Reckoning**
+
+Dead reckoning is used to maintain a continuous pose estimate when absolute position measurements from OptiTrack are temporarily unavailable. The approach starts from the last valid OptiTrack pose and propagates the vehicle’s position forward using wheel encoder speed and the estimated heading. During this phase, the Kalman Filter runs in prediction-only mode and no pose measurements are applied. When OptiTrack data becomes available again, the Kalman Filter smoothly corrects the accumulated drift, ensuring that no large position jumps occur. This allows the localization component to provide uninterrupted and stable pose estimates even in tunnel-like scenarios.
+
+**Algorithm:** Linear Kalman Filter
+
 Linear Kalman Filter design can be found [here.](https://drive.google.com/file/d/1Pu3T4cpSvUEvG32smo1MplPjga-eiZsg/view?usp=drivesdk)
-
-
-
 
 ## 🧩 Architecture
 ```mermaid
