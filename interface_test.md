@@ -59,7 +59,7 @@
     
     ii. Acceleration and twist
 
-    ![twist_ideal state](assets/twist_ideal%20state.png)
+    ![twist_ideal](assets/twist_ideal.png)
 
     iii. Yaw rate
 
@@ -73,7 +73,7 @@
     
     ii. Acceleration and twist
 
-    ![twist_moving state](assets/twist_moving%20state.png)
+    ![twist_moving](assets/twist_moving.png)
 
     iii. Yaw rate
 
