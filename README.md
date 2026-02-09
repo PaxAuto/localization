@@ -94,7 +94,9 @@ Process for testing the above interfaces can be found [here](https://git.hs-cobu
 
 [US3.27](https://miro.com/app/board/uXjVI9mh4O0=/?moveToWidget=3458764649936634782&cot=14) : Hybrid Localization Using Wheel Odometry and OptiTrack
 
+[US3.1 (Feature)](https://miro.com/app/board/uXjVI9mh4O0=/?moveToWidget=3458764658734688349&cot=14) : Continuous Pose Estimation During Temporary OptiTrack Unavailability
 
+[US3.2 (Feature)](https://miro.com/app/board/uXjVI9mh4O0=/?moveToWidget=3458764659023523800&cot=14) : Robust Localization for Stable Position, Velocity, and Acceleration
 
 ## 🛠️ Installation
 1. Create workspace, src and go to src
