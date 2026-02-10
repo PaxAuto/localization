@@ -89,6 +89,11 @@ There are no custom messages used for this component.
 ### Interface test process:
 Process for testing the above interfaces can be found [here](https://git.hs-coburg.de/pax_auto/localization/src/branch/main/interface_test.md).
 
+### Evaluation:
+The localization system was evaluated using three scenario-based tests: traversal through a tunnel without external positioning (OptiTrack) (happy flow), a planned stop and restart inside the tunnel without external positioning (alternate flow), and vehicle start inside a tunnel region without sufficient localization initialization (edge case). In the first two scenarios, localization output remained continuous without pose dropouts, relying on dead-reckoning based on wheel odometry with stable behavior and controlled, expected drift. When external positioning was available, localization utilized a linear Kalman filter to fuse external pose updates with odometry, providing stable and corrected state estimates. In the edge case scenario, where external positioning was unavailable before a valid localization state could be established and dead-reckoning could not be initialized, the system prevented the vehicle from moving forward. Once external positioning became available, localization was initialized and normal localization behavior resumed without discontinuities. All Key Performance Indicators defined in the test strategy were met. 
+
+Test Strategy document can be found [here.](https://drive.google.com/file/d/1v9XIzPNozHYK4WEYhit5cvRkzdPosFxb/view?usp=drivesdk)
+
 ## 🎯 User Stories
 [US3.1](https://miro.com/app/board/uXjVI9mh4O0=/?moveToWidget=3458764634850061369&cot=14) : GIT repository for localization 
 
