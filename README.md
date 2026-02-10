@@ -28,6 +28,16 @@ Dead reckoning is used to maintain a continuous pose estimate when absolute posi
 
 Linear Kalman Filter design can be found [here.](https://drive.google.com/file/d/1Pu3T4cpSvUEvG32smo1MplPjga-eiZsg/view?usp=drivesdk)
 
+### Feature:
+
+**User can take the shuttle when external positioning system (OptiTrack) is temporarily  unavailable**
+
+The shuttle is designed to remain operational even when external positioning is temporarily unavailable. During such situations, the system automatically switches to dead-reckoning based on wheel odometry and the last known position to estimate the shuttle’s movement, allowing it to continue driving through areas such as tunnels without user intervention. While a small, expected drift may occur over time, motion remains stable and controlled. When external positioning is available, the system uses a linear Kalman filter to continuously correct and stabilize the shuttle’s position, and once external positioning becomes available again after a dropout, the shuttle’s position is seamlessly realigned without noticeable jumps or interruptions, ensuring a smooth and reliable user experience.
+
+![Scenario](assets/Scenario.png)        
+
+![Tunnel](assets/Tunnel.png)
+
 ## 🧩 Architecture
 ```mermaid
 graph LR
